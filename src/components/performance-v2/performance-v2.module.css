@@ -1,0 +1,34 @@
+/* Scopes ambient animation cost. Inline `animation:` styles inside a scope are paused (not removed) when
+   the scope is offscreen, on LOW, or under reduced motion. !important beats inline non-important declarations. */
+.scope[data-ambient="off"] *,
+.scope[data-ambient="off"] *::before,
+.scope[data-ambient="off"] *::after { animation-play-state: paused !important; }
+
+.qc { position: relative; display: inline-block; }
+.qcBtn {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 .9rem;
+  background: rgba(8, 11, 18, .78); box-shadow: inset 0 0 0 1px rgba(241, 237, 227, .22); color: var(--color-ivory, #f1ede3);
+  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+}
+.qcBtn:hover { box-shadow: inset 0 0 0 1px var(--w-accent, #7fe7eb); }
+.qcPanel {
+  position: absolute; z-index: 40; min-width: 250px; padding: .5rem; background: #0b101b; box-shadow: inset 0 0 0 1px rgba(241, 237, 227, .22), 0 18px 40px rgba(0, 0, 0, .55);
+}
+.qcUp { bottom: calc(100% + 8px); right: 0; }
+.qcDown { top: calc(100% + 8px); right: 0; }
+.qcOpt {
+  display: flex; width: 100%; align-items: flex-start; gap: .7rem; padding: .6rem .7rem; min-height: 48px; text-align: left;
+  color: rgba(241, 237, 227, .82);
+}
+.qcOpt:hover { background: rgba(241, 237, 227, .07); }
+.qcOpt[aria-checked="true"] { background: color-mix(in srgb, var(--w-accent, #7fe7eb) 18%, transparent); color: #fff; box-shadow: inset 2px 0 0 var(--w-accent, #7fe7eb); }
+.qcName { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+.qcDesc { display: block; margin-top: .1rem; font-size: .76rem; line-height: 1.35; color: rgba(241, 237, 227, .62); }
+.qcDot { margin-top: .3rem; width: .6rem; height: .6rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; flex: none; }
+[aria-checked="true"] > .qcDot { background: var(--w-accent, #7fe7eb); box-shadow: 0 0 8px var(--w-accent, #7fe7eb); }
+
+.qcCompact { display: flex; height: 44px; width: 44px; align-items: center; justify-content: center; background: rgba(8, 11, 18, .86); box-shadow: inset 0 0 0 1px rgba(241, 237, 227, .24); color: var(--color-ivory, #f1ede3); }
+.qcCompact:hover, .qcCompact:focus-visible, .qcCompact[aria-expanded="true"] { color: var(--w-accent, #7fe7eb); box-shadow: inset 0 0 0 1px var(--w-accent, #7fe7eb); }
+.qcLeft { right: calc(100% + 8px); top: 0; }
+@media (min-width: 768px) { .qcLeft { top: auto; bottom: 0; } }
+@media (max-width: 400px) { .qcPanel { min-width: 0; width: min(250px, calc(100vw - 80px)); } }

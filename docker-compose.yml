@@ -1,0 +1,41 @@
+# DEVELOPMENT stack (hot reload, dev credentials, migrations + seed on start).
+# Run from this folder:  docker compose up --build -d
+# For the production stack see docker-compose.prod.yml.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: elsewhere
+      POSTGRES_PASSWORD: elsewhere
+      POSTGRES_DB: elsewhere
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-55432}:5432"
+    volumes:
+      - elsewhere_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U elsewhere -d elsewhere"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_HOST_PORT:-3000}:3000"
+    environment:
+      # 'db' resolves inside the Compose network; localhost would be WRONG here.
+      DATABASE_URL: postgresql://elsewhere:elsewhere@db:5432/elsewhere
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET must be set in .env}
+      NEXT_TELEMETRY_DISABLED: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  elsewhere_pg:

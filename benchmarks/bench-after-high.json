@@ -1,0 +1,131 @@
+{
+  "label": "after-high",
+  "quality": "high",
+  "base": "http://localhost:3201",
+  "date": "2026-11-13T04:41:57.272Z",
+  "browser": "153.0.8010.12",
+  "cpus": 2,
+  "gpu": "none (headless software rendering)",
+  "profiles": [
+    {
+      "profile": "desktop-1440x900",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "cpuThrottle": 1,
+      "load": {
+        "lcpMs": 1076,
+        "cls": 0.077,
+        "transferredKB": 457,
+        "requests": 22
+      },
+      "idle": {
+        "cpuBusyPct": 7.5,
+        "scriptMsPerSec": 2.2,
+        "layoutRecalcMsPerSec": 28.4
+      },
+      "interaction": {
+        "seconds": 35.9,
+        "realityShifts": 5,
+        "frames": 612,
+        "avgFps": 17,
+        "frameMs": {
+          "p50": 50,
+          "p95": 116.6,
+          "p99": 216.6,
+          "max": 366.6
+        },
+        "framesOver33msPct": 79.2,
+        "longTasks": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "eventDurationMs": {
+          "count": 53,
+          "p98": 200,
+          "max": 200
+        },
+        "cpuBusyPct": 14.7,
+        "scriptMs": 376,
+        "layoutRecalcMs": 1358
+      },
+      "memory": {
+        "before": {
+          "heapMB": 6.7,
+          "nodes": 1723,
+          "listeners": 367
+        },
+        "after10Navigations": {
+          "heapMB": 7.5,
+          "nodes": 924,
+          "listeners": 369
+        },
+        "heapDeltaMB": 0.8,
+        "nodeDelta": -799,
+        "listenerDelta": 2
+      }
+    },
+    {
+      "profile": "mobile-390x844-4xCPU",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "cpuThrottle": 4,
+      "load": {
+        "lcpMs": 1380,
+        "cls": 0,
+        "transferredKB": 461,
+        "requests": 25
+      },
+      "idle": {
+        "cpuBusyPct": 34,
+        "scriptMsPerSec": 8.3,
+        "layoutRecalcMsPerSec": 154.8
+      },
+      "interaction": {
+        "seconds": 30.4,
+        "realityShifts": 9,
+        "frames": 1440,
+        "avgFps": 47.4,
+        "frameMs": {
+          "p50": 16.7,
+          "p95": 49.9,
+          "p99": 83.4,
+          "max": 250
+        },
+        "framesOver33msPct": 7.5,
+        "longTasks": {
+          "count": 19,
+          "totalMs": 1306,
+          "maxMs": 148
+        },
+        "eventDurationMs": {
+          "count": 55,
+          "p98": 120,
+          "max": 120
+        },
+        "cpuBusyPct": 56.5,
+        "scriptMs": 1343,
+        "layoutRecalcMs": 4439
+      },
+      "memory": {
+        "before": {
+          "heapMB": 7,
+          "nodes": 2375,
+          "listeners": 362
+        },
+        "after10Navigations": {
+          "heapMB": 7.5,
+          "nodes": 1034,
+          "listeners": 363
+        },
+        "heapDeltaMB": 0.5,
+        "nodeDelta": -1341,
+        "listenerDelta": 1
+      }
+    }
+  ]
+}

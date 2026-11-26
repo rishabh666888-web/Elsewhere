@@ -1,0 +1,40 @@
+PASS  action before visiting is forbidden (403)
+PASS  hidden location has no experience (404)
+PASS  demo world has no experience (404)
+PASS  malformed action id rejected (422)
+PASS  unknown action rejected (400)
+PASS  oversized payload rejected (422)
+PASS  cannot skip ahead: take-ticket (409)
+PASS  cannot skip ahead: call-train (409)
+PASS  cannot skip ahead: set-breakers (409)
+PASS  cannot skip ahead: board-train (409)
+PASS  cannot skip ahead: view-ticket (409)
+PASS  smuggled stage/flags are rejected (422 strict body)
+PASS  nocturne: schematic in inventory, detail released only after taking
+PASS  nocturne: wrong breaker order gives feedback and does not advance  0 of 4 breakers are right.
+PASS  nocturne: rapid retry is throttled (429)
+PASS  nocturne: correct order restores power + cinematic event
+PASS  nocturne: reload restores powered state
+PASS  re-login ok  200
+PASS  nocturne: progress survives logout/login
+PASS  nocturne: first completion also grants the world-changer achievement
+PASS  nocturne: complete, artifact granted once, links to the existing mystery
+PASS  existing artifact endpoint now serves the ticket
+PASS  existing clue endpoint accepts it (mystery progress)
+PASS  replay is allowed after completion and resets the scene
+PASS  other explorer's state is untouched
+PASS  other explorer did not receive the artifact
+PASS  verdant: valves restore water
+PASS  verdant: mirrors make the greenhouse bloom
+PASS  verdant: bloom persists on re-entry
+PASS  verdant: specimen reward
+PASS  abyss: passes are released only after the relay is restored
+PASS  abyss: wrong decode gives positional, non-spoiler feedback  5 of 6 positions are right.
+PASS  abyss: transmitter reveals the structure; reward granted
+PASS  achievement is granted once, not again on later quests
+PASS  guest gets a signed token and account-less state
+PASS  guest forged token rejected (400)
+PASS  guest progress works statelessly and writes no rewards
+PASS  guest progress did not touch any account
+PASS  location page renders and does not embed any puzzle answers
+ALL PASSED

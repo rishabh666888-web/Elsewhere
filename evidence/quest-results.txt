@@ -1,0 +1,13 @@
+PASS last-train-station
+PASS silent-market
+PASS underground-archive
+PASS observatory-09
+PASS solar-gardens
+PASS forgotten-library
+PASS root-cathedral
+PASS deep-signal-chamber
+PASS submerged-transit-hub
+PASS flooded-observatory
+PASS lighthouse-below
+PASS glass-greenhouse (keyboard activation of final specimen hotspot; reloaded complete state)
+First greenhouse walker attempts timed out during dialog handling. The final run completed through visible puzzle controls and the specimen hotspot.
